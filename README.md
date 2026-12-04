@@ -2,7 +2,7 @@
 
 A catalogue of 109 public sources of construction and architectural drawings: what each one
 holds, how many sheets I counted in it, what its licence says, and where the trap is. It holds links
-and licences only. No drawing, PDF, CAD file or picture is stored here.
+and licences only. No drawing, PDF or CAD file is stored here; the two charts are drawn from the CSV.
 
 It is for two kinds of reader:
 
@@ -16,6 +16,12 @@ whole collection was 116 sources, about 94,700 pages and image files, about 30 G
 109 of them. The other 7 are left out because they had no clean public home to link to: a copy
 on a third party's site, a private school's own submission, a mixed bag of loose sheets, or a download
 form. The same rows are in [`sources.csv`](sources.csv), one per source.
+
+![One dot per source, grouped by kind, placed by how many pages or files it holds on a log scale and coloured by whether commercial use is allowed: every project-set dot is grey](docs/sources_by_group.png)
+<sub>The 109 sources in the tables below, one dot each, by group, placed by the count I downloaded and coloured
+by the commercial-use flag. Look at the two project-set rows: 55 real building sets, all grey (unclear). Counts
+are in each source's own unit (pages, files, plans, crops), so dots in different groups are not like for like,
+and no group total is drawn. Drawn by `scripts/make_figures.py` from `sources.csv`.</sub>
 
 ## How to read the tables
 
@@ -302,6 +308,11 @@ about the drawings.
 - AECV-Bench gives counts, not positions.
 - In PID_dataset every box is just "Symbol".
 
+![Two segmented bars over the 109 listed sources: commercial use yes 18, no 8, unclear 83; showing a sheet yes 26, no 4, unclear 79](docs/licence_picture.png)
+<sub>The two `Use` flags over the 109 sources in `sources.csv`. Only 18 say yes to both. The blue part is what is
+clearly usable; the grey part is "ask first". It covers the 109 listed sources, not all 116 (hence 91 rather than
+the 94 below), and it is one person's reading of the stated terms, not legal advice.</sub>
+
 **Most of it is not free to reuse.** In my notes, 94 of the 116 sources do not allow commercial use
 or do not say, and 89 do not allow redistribution or do not say. The project sets carry no licence
 at all. The well-known floor-plan sets are non-commercial (FloorPlanCAD, CubiCasa5K, CVC-FP,
@@ -356,6 +367,9 @@ for r in csv.DictReader(open('sources.csv', encoding='utf-8')):
 "
 ```
 
+The two charts on this page are drawn from the CSV alone; after editing a row, redraw them with
+`python3 scripts/make_figures.py` (needs `matplotlib`). They are written to `docs/`.
+
 ## How the counts were made
 
 - **Download.** Fetched by script on 11 and 12 October 2026 from openly downloadable files, one
@@ -408,7 +422,7 @@ for r in csv.DictReader(open('sources.csv', encoding='utf-8')):
 
 ## Licence
 
-The catalogue text and `sources.csv` are under [CC BY 4.0](LICENSE). Every listed dataset keeps its
+The catalogue text, `sources.csv`, the chart script and the two charts are under [CC BY 4.0](LICENSE). Every listed dataset keeps its
 own terms: this licence covers my descriptions of them, not the datasets.
 
 To add or correct a source, see [CONTRIBUTING.md](CONTRIBUTING.md).
